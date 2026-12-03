@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://q5ylnunptqr8"]
+
+[ext_resource type="Script" uid="uid://cl6tbvpkheveg" path="res://scripts/item_def.gd" id="1_6j0yt"]
+[ext_resource type="Texture2D" uid="uid://yhk4711osb8s" path="res://art/doll/nyxs_skirt.png" id="1_30aks"]
+
+[resource]
+script = ExtResource("1_6j0yt")
+id = "cloth_legs"
+display_name = "Nyx's Skirt"
+slot = "legs"
+doll_layer = 10
+doll_texture = ExtResource("1_30aks")
+weight = 2.0
+metadata/_custom_type_script = "uid://cl6tbvpkheveg"
