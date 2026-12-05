@@ -1,5 +1,29 @@
 [gd_scene format=3 uid="uid://dma35miho2bl3"]
 
+[ext_resource type="Texture2D" uid="uid://cy62vsixm6euf" path="res://art/doll/nyx_doll.png" id="1_5wk6u"]
+[ext_resource type="Texture2D" uid="uid://yhk4711osb8s" path="res://art/doll/nyxs_skirt.png" id="2_ty4bv"]
+[ext_resource type="Texture2D" uid="uid://c6e2v7t5cyf52" path="res://art/doll/nyxs_blouse.png" id="3_ft1wg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bd8xr"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2fhp1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3hb4s"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cwqwt"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h8e61"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_km4j8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_03bbu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8sr63"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pa6o6"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fym7b"]
+
 [node name="EquipmentPage" type="Control" unique_id=1456343734]
 layout_mode = 3
 anchors_preset = 15
@@ -10,8 +34,8 @@ grow_vertical = 2
 
 [node name="Row" type="HBoxContainer" parent="." unique_id=684061798]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_right = 960.0
+offset_bottom = 416.0
 theme_override_constants/separation = 14
 
 [node name="SlotColLeft" type="VBoxContainer" parent="Row" unique_id=1350943218]
@@ -19,4 +43,238 @@ layout_mode = 2
 
 [node name="SlotHead" type="Panel" parent="Row/SlotColLeft" unique_id=856624683]
 custom_minimum_size = Vector2(88, 56)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bd8xr")
+
+[node name="SlotFace" type="Panel" parent="Row/SlotColLeft" unique_id=569847037]
+custom_minimum_size = Vector2(88, 56)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2fhp1")
+
+[node name="SlotEars" type="Panel" parent="Row/SlotColLeft" unique_id=815336664]
+custom_minimum_size = Vector2(88, 56)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3hb4s")
+
+[node name="SlotNeck" type="Panel" parent="Row/SlotColLeft" unique_id=212450548]
+custom_minimum_size = Vector2(88, 56)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_cwqwt")
+
+[node name="SlotChest" type="Panel" parent="Row/SlotColLeft" unique_id=377386867]
+custom_minimum_size = Vector2(88, 56)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_h8e61")
+
+[node name="SlotArms" type="Panel" parent="Row/SlotColLeft" unique_id=727615921]
+custom_minimum_size = Vector2(88, 56)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_km4j8")
+
+[node name="SlotHands" type="Panel" parent="Row/SlotColLeft" unique_id=234817936]
+custom_minimum_size = Vector2(88, 56)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_03bbu")
+
+[node name="DollZone" type="Control" parent="Row" unique_id=1050957191]
+custom_minimum_size = Vector2(200, 400)
+custom_maximum_size = Vector2(120, 400)
+layout_mode = 2
+
+[node name="DollBase" type="TextureRect" parent="Row/DollZone" unique_id=1231873051]
+custom_minimum_size = Vector2(180, 440)
+custom_maximum_size = Vector2(180, 440)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.4920001
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_top = -19.0
+offset_right = -0.040008545
+offset_bottom = 21.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_5wk6u")
+stretch_mode = 5
+
+[node name="DollLayer10" type="TextureRect" parent="Row/DollZone" unique_id=906221244]
+custom_minimum_size = Vector2(180, 440)
+custom_maximum_size = Vector2(180, 440)
+layout_mode = 0
+offset_left = -1.0
+offset_top = -19.0
+offset_right = 179.0
+offset_bottom = 421.0
+texture = ExtResource("2_ty4bv")
+stretch_mode = 5
+
+[node name="DollLayer30" type="TextureRect" parent="Row/DollZone" unique_id=2033349834]
+custom_minimum_size = Vector2(180, 440)
+custom_maximum_size = Vector2(180, 440)
+layout_mode = 0
+offset_left = -1.0
+offset_top = -19.0
+offset_right = 179.0
+offset_bottom = 421.0
+texture = ExtResource("3_ft1wg")
+stretch_mode = 5
+
+[node name="SlotColRIght" type="VBoxContainer" parent="Row" unique_id=1854042119]
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(50, 0)
+offset_transform_visual_only = false
+
+[node name="SlotBelt" type="Panel" parent="Row/SlotColRIght" unique_id=223191932]
+custom_minimum_size = Vector2(88, 56)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bd8xr")
+
+[node name="SlotLegs" type="Panel" parent="Row/SlotColRIght" unique_id=1203014098]
+custom_minimum_size = Vector2(88, 56)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bd8xr")
+
+[node name="SlotFeet" type="Panel" parent="Row/SlotColRIght" unique_id=791823684]
+custom_minimum_size = Vector2(88, 56)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bd8xr")
+
+[node name="SlotMain" type="Panel" parent="Row/SlotColRIght" unique_id=921316335]
+custom_minimum_size = Vector2(88, 56)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bd8xr")
+
+[node name="SlotOffhand" type="Panel" parent="Row/SlotColRIght" unique_id=1820713]
+custom_minimum_size = Vector2(88, 56)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bd8xr")
+
+[node name="SlotRing1" type="Panel" parent="Row/SlotColRIght" unique_id=1244814016]
+custom_minimum_size = Vector2(88, 56)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bd8xr")
+
+[node name="SlotRing2" type="Panel" parent="Row/SlotColRIght" unique_id=428784403]
+custom_minimum_size = Vector2(88, 56)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_bd8xr")
+
+[node name="RightCol" type="VBoxContainer" parent="Row" unique_id=1867094579]
+custom_minimum_size = Vector2(300, 400)
+custom_maximum_size = Vector2(300, 400)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(50, 0)
+offset_transform_visual_only = false
+
+[node name="MiniStats" type="PanelContainer" parent="Row/RightCol" unique_id=884923368]
+custom_minimum_size = Vector2(240, -1)
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Row/RightCol/MiniStats" unique_id=622302906]
+layout_mode = 2
+
+[node name="HPStat" type="Label" parent="Row/RightCol/MiniStats/VBoxContainer" unique_id=340934210]
+layout_mode = 2
+text = "Nyx — HP 82%"
+
+[node name="HungerStat" type="Label" parent="Row/RightCol/MiniStats/VBoxContainer" unique_id=1643486583]
+layout_mode = 2
+text = "Hunger 61%"
+
+[node name="ACStat" type="Label" parent="Row/RightCol/MiniStats/VBoxContainer" unique_id=333390648]
+layout_mode = 2
+text = "AC 12"
+
+[node name="TimeStat" type="Label" parent="Row/RightCol/MiniStats/VBoxContainer" unique_id=1326077519]
+layout_mode = 2
+text = "Day 20th of March, Time 19.28"
+
+[node name="GoldStat" type="Label" parent="Row/RightCol/MiniStats/VBoxContainer" unique_id=189467015]
+layout_mode = 2
+text = "Gold 168"
+
+[node name="InvTitle" type="Label" parent="Row/RightCol" unique_id=1740131163]
+layout_mode = 2
+text = "Inventory"
+
+[node name="InvGrid" type="GridContainer" parent="Row/RightCol" unique_id=406460984]
+layout_mode = 2
+size_flags_vertical = 3
+columns = 6
+
+[node name="Slot1" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1495888899]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+
+[node name="Slot2" type="Panel" parent="Row/RightCol/InvGrid" unique_id=869165598]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+
+[node name="Slot3" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1820923565]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+
+[node name="Slot4" type="Panel" parent="Row/RightCol/InvGrid" unique_id=312394601]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+
+[node name="Slot5" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1997927819]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8sr63")
+
+[node name="Slot6" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1772859724]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+
+[node name="Slot7" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1235069830]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+
+[node name="Slot8" type="Panel" parent="Row/RightCol/InvGrid" unique_id=322523058]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+
+[node name="Slot9" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1517314226]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+
+[node name="Slot10" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1327077996]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+
+[node name="Slot11" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1313537725]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+
+[node name="Slot12" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1681803560]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+
+[node name="Slot13" type="Panel" parent="Row/RightCol/InvGrid" unique_id=484814406]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pa6o6")
+
+[node name="Slot14" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1709905168]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+
+[node name="Slot15" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1704937513]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+
+[node name="Slot16" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1210458798]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_fym7b")
+
+[node name="Slot17" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1079637318]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+
+[node name="Slot18" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1549031443]
+custom_minimum_size = Vector2(36, 36)
 layout_mode = 2
