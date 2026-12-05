@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://dma35miho2bl3"]
+
+[node name="EquipmentPage" type="Control" unique_id=1456343734]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Row" type="HBoxContainer" parent="." unique_id=684061798]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/separation = 14
+
+[node name="SlotColLeft" type="VBoxContainer" parent="Row" unique_id=1350943218]
+layout_mode = 2
+
+[node name="SlotHead" type="Panel" parent="Row/SlotColLeft" unique_id=856624683]
+custom_minimum_size = Vector2(88, 56)
+layout_mode = 2
