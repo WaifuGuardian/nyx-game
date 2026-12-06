@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://b6ypaggfpejqs"]
+
+[ext_resource type="Script" uid="uid://cl6tbvpkheveg" path="res://scripts/item_def.gd" id="1_blp54"]
+
+[resource]
+script = ExtResource("1_blp54")
+id = "chest_leather"
+display_name = "Leather Chestpiece"
+kind = "armor"
+slot = "chest"
+value = 10
+weight = 15.0
+color = Color(0.4392157, 0.4392157, 0.39607844, 1)
+armor = 2
+metadata/_custom_type_script = "uid://cl6tbvpkheveg"

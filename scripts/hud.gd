@@ -40,8 +40,10 @@ func _ready() -> void:
 	add_child(Game.shop_ui)
 	var inv_ui := InventoryUi.new()
 	add_child(inv_ui)
-	var sheet := CharacterSheet.new()
-	add_child(sheet)
+	var sheet_layer := CanvasLayer.new()
+	sheet_layer.layer = 20
+	add_child(sheet_layer)
+	sheet_layer.add_child(preload("res://scenes/character_sheet.tscn").instantiate())
 	add_child(hotbar)
 	var pause := PauseMenu.new()
 	add_child(pause)

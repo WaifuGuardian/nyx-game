@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://vf7icofvyb3a"]
+
+[ext_resource type="Script" uid="uid://cl6tbvpkheveg" path="res://scripts/item_def.gd" id="1_dxn6n"]
+
+[resource]
+script = ExtResource("1_dxn6n")
+id = "camp_supplies"
+display_name = "Camp Supplies"
+kind = "supply"
+value = 20
+weight = 3.0
+stackable = true
+color = Color(0, 1, 1, 1)
+metadata/_custom_type_script = "uid://cl6tbvpkheveg"

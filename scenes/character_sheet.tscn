@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://bpucaq3imqg3m"]
 
 [ext_resource type="Texture2D" uid="uid://dfn3a6y3650vx" path="res://art/ui/PNG/Double/Border/panel-border-018.png" id="1_hrdcl"]
+[ext_resource type="Script" uid="uid://bwthblprhqdxb" path="res://scripts/character_sheet.gd" id="1_vvbld"]
+[ext_resource type="PackedScene" uid="uid://dma35miho2bl3" path="res://scenes/equipment_page.tscn" id="3_jqj34"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8sr63"]
 bg_color = Color(0.36378744, 0.405382, 0.54403037, 1)
@@ -30,6 +32,7 @@ offset_right = 480.0
 offset_bottom = 270.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_vvbld")
 
 [node name="BackgroundPanel" type="Panel" parent="." unique_id=1238269392]
 layout_mode = 1
@@ -48,3 +51,10 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_8sr63")
+
+[node name="EquipmentPage" parent="." unique_id=1456343734 instance=ExtResource("3_jqj34")]
+layout_mode = 1
+offset_left = 24.0
+offset_top = 24.0
+offset_right = -24.0
+offset_bottom = -24.0

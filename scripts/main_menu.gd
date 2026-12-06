@@ -119,12 +119,12 @@ func _on_new_game() -> void:
 
 func _start_new() -> void:
 	Game.boot_mode = "new"
-	get_tree().change_scene_to_file("res://Main.tscn")
+	get_tree().change_scene_to_file("res://scenes/Main.tscn")
 
 
 func _on_load_game() -> void:
 	Game.boot_mode = "load"
-	get_tree().change_scene_to_file("res://Main.tscn")
+	get_tree().change_scene_to_file("res://scenes/Main.tscn")
 
 
 func _on_settings() -> void:

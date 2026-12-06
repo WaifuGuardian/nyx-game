@@ -278,3 +278,51 @@ layout_mode = 2
 [node name="Slot18" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1549031443]
 custom_minimum_size = Vector2(36, 36)
 layout_mode = 2
+
+[node name="Slot19" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1182323794]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+
+[node name="Slot20" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1615232475]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+
+[node name="Slot21" type="Panel" parent="Row/RightCol/InvGrid" unique_id=172752138]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+
+[node name="Slot22" type="Panel" parent="Row/RightCol/InvGrid" unique_id=391991911]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+
+[node name="Slot23" type="Panel" parent="Row/RightCol/InvGrid" unique_id=233403147]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+
+[node name="Slot24" type="Panel" parent="Row/RightCol/InvGrid" unique_id=41439460]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+
+[node name="Slot25" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1249586829]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+
+[node name="Slot26" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1701705188]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+
+[node name="Slot27" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1449662705]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+
+[node name="Slot28" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1004532304]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+
+[node name="Slot29" type="Panel" parent="Row/RightCol/InvGrid" unique_id=862194203]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+
+[node name="Slot30" type="Panel" parent="Row/RightCol/InvGrid" unique_id=475123503]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2

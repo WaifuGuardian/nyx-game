@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://b55fa8ghl3c1j"]
+
+[ext_resource type="Script" uid="uid://cl6tbvpkheveg" path="res://scripts/item_def.gd" id="1_y7268"]
+
+[resource]
+script = ExtResource("1_y7268")
+id = "meat"
+display_name = "Meat"
+kind = "food"
+value = 5
+weight = 2.0
+stackable = true
+color = Color(1, 0.47058824, 1, 1)
+nutrition = 25
+metadata/_custom_type_script = "uid://cl6tbvpkheveg"

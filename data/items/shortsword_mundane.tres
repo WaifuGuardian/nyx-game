@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://dt7w2uxhwuwj5"]
+
+[ext_resource type="Script" uid="uid://cl6tbvpkheveg" path="res://scripts/item_def.gd" id="1_6na2r"]
+
+[resource]
+script = ExtResource("1_6na2r")
+id = "shortsword"
+display_name = "Shortsword"
+kind = "weapon"
+slot = "weapon"
+value = 25
+weight = 20.0
+color = Color(0.93333334, 0.6313726, 0.7019608, 1)
+atk = 3
+metadata/_custom_type_script = "uid://cl6tbvpkheveg"

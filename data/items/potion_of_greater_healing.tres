@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ItemDef" format=3 uid="uid://p8euxnvi88y6"]
+
+[ext_resource type="Script" uid="uid://cl6tbvpkheveg" path="res://scripts/item_def.gd" id="1_j0cj2"]
+
+[resource]
+script = ExtResource("1_j0cj2")
+id = "greater_healing_potion"
+display_name = "Greater Healing Potion"
+kind = "potion"
+value = 200
+weight = 1.0
+stackable = true
+color = Color(0.8156863, 0.105882354, 0.13333334, 1)
+heal = 30
+metadata/_custom_type_script = "uid://cl6tbvpkheveg"
