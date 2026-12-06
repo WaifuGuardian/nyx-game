@@ -94,6 +94,9 @@ func new_game() -> void:
 	player.color = Color(0.9, 0.9, 1.0)
 	_register(player)
 	player.inventory.append(ItemDB.make("camp_supplies", 2, 2))
+	inventory_changed.emit()
+	equipment_changed.emit()
+	stats_changed.emit()
 	enter_overworld()
 	post_message("Nyx sets out. (Arrows: move, 1-9: hotbar, R: rest, Enter: interact)")
 

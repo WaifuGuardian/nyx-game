@@ -9,7 +9,6 @@ const STARVING_THRESHOLD := 15.0
 var inventory: Array[Item] = []
 var equipped: Dictionary = {}  # "weapon": Item, "armor": Item
 var xp := 0
-var level := 1
 var hunger := 100.0
 var starve_accumulator := 0
 var gold := 300
@@ -21,12 +20,14 @@ var _last_held := Vector2i.ZERO
 
 func _init() -> void:
 	display_name = "Nyx"
-	attributes["STR"] = 40
-	attributes["CON"] = 40
-	attributes["DEX"] = 40
-	attributes["WIL"] = 40
-	attributes["PER"] = 40
-	attributes["LUCK"] = 40
+	attributes["STR"] = 12
+	attributes["CON"] = 12
+	attributes["DEX"] = 10
+	attributes["PER"] = 14
+	attributes["WIL"] = 14
+	attributes["MAG"] = 16
+	attributes["LUCK"] = 12
+	attributes["CHA"] = 16
 	token_size = 1.5
 	show_ring = false
 	ring_color = Color(0.85, 0.7, 0.3)
@@ -146,21 +147,29 @@ func consume_item(id: String, amount: int) -> void:
 
 # --- Derived stats ----------------------------------------------------------
 
-func attack_power() -> int:
-	var atk := 0
+func attack_bonus() -> int:
+	var bonus: int = super.attack_bonus()
 	var w: Item = equipped.get("weapon")
 	if w != null:
-		atk = w.scaled_atk()
-	return 1 + int(attributes["STR"] / 4.0) + atk
+		bonus += w.def.atk        # magic weapon bonus (+1/+2/+3); mundane = 0
+	return bonus
 
 
-func defense() -> int:
-	var d: int = super.defense()
+func armor_class() -> int:
+	var ac: int = super.armor_class()
 	for slot in ["chest", "legs"]:
 		var a: Item = equipped.get(slot) as Item
 		if a != null and a.def.kind == "armor":
-			d += a.scaled_armor()
-	return d
+			ac += a.scaled_armor()
+	return ac
+
+
+func damage_dice() -> Dictionary:
+	var w: Item = equipped.get("weapon")
+	if w != null:
+		return {"dice": w.def.dice_count, "sides": w.def.die_size,
+			"flat": w.def.flat_bonus + DiceSystem.ability_mod(attributes["STR"])}
+	return {"dice": 1, "sides": 4, "flat": DiceSystem.ability_mod(attributes["STR"])}
 
 
 func carry_capacity() -> int:
@@ -178,25 +187,6 @@ func carry_weight() -> float:
 
 func encumbered() -> bool:
 	return carry_weight() > carry_capacity()
-
-
-func accuracy() -> int:
-	var a: int = super.accuracy()
-	if encumbered():
-		a = int(a * 0.8)
-	if hunger < STARVING_THRESHOLD:
-		a = int(a * 0.8)
-	return a
-
-
-func evasion() -> int:
-	var e: int = super.evasion()
-	if encumbered():
-		e = int(e * 0.8)
-	if hunger < STARVING_THRESHOLD:
-		e = int(e * 0.8)
-	return e
-
 
 # --- Progression ------------------------------------------------------------
 

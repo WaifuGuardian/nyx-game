@@ -58,9 +58,9 @@ func _process(_delta: float) -> void:
 			l.text = ""
 		return
 	var p := Game.player
-	stats_label.text = "%s   LVL %d   HP %d/%d   ST %d/100   MP %d/%d   DEF %d" % [
+	stats_label.text = "%s   LVL %d   HP %d/%d   ST %d/100   MP %d/%d   AC %d" % [
 		Game.clock_text(), p.level, p.hp, p.max_hp(), int(p.stamina),
-		int(p.mana), int(p.max_mana()), p.defense()]
+		int(p.mana), int(p.max_mana()), p.armor_class()]
 	attr_label.text = "STR %d  CON %d  DEX %d  PER %d\nWIL %d  MAG %d  LUCK %d  CHA %d" % [
 		p.attributes["STR"], p.attributes["CON"], p.attributes["DEX"], p.attributes["PER"],
 		p.attributes["WIL"], p.attributes["MAG"], p.attributes["LUCK"], p.attributes["CHA"]]

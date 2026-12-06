@@ -11,7 +11,8 @@ var attributes: Dictionary = {
 	"STR": 10, "CON": 10, "DEX": 10, "PER": 10,
 	"WIL": 10, "MAG": 10, "LUCK": 10, "CHA": 10,
 }
-
+var level := 1
+var base_ac := 10
 var hp: int = 20:
 	set(v): hp = clampi(v, 0, max_hp())
 var guarding := false
@@ -77,33 +78,51 @@ func set_face(path: String) -> void:
 
 # --- Derived stats (all read from attributes) ---------------------------
 
+# --- Derived stats (d20 — see DiceSystem) --------------------------------
+
 func max_hp() -> int:
-	return 10 + attributes["CON"] * 2
+	return 6 + level * 4 + DiceSystem.ability_mod(attributes["CON"]) * level
 
 
 func max_mana() -> float:
-	return 20.0 + attributes["WIL"] * 2.0
+	return 10.0 + DiceSystem.ability_mod(attributes["WIL"]) * 2.0
+
+
+func proficiency() -> int:
+	return 2 + floori((level - 1) / 4.0)
 
 
 func speed() -> int:
-	return 100 + (attributes["DEX"] - 10) * 2
+	return 100 + DiceSystem.ability_mod(attributes["DEX"]) * 4
 
 
-func accuracy() -> int:
-	return attributes["DEX"] * 2
+func attack_bonus() -> int:
+	return DiceSystem.ability_mod(attributes["STR"]) + proficiency()
 
 
-func evasion() -> int:
-	return attributes["DEX"] * 2
+func armor_class() -> int:
+	return base_ac + DiceSystem.ability_mod(attributes["DEX"])
 
 
-func attack_power() -> int:
-	return 1 + int(attributes["STR"] / 4.0)
+## Damage source for melee/weapon attacks. Players override (weapon-aware).
+func damage_dice() -> Dictionary:
+	return {"dice": 1, "sides": 4, "flat": DiceSystem.ability_mod(attributes["STR"])}
 
 
-func defense() -> int:
-	return int(attributes["CON"] / 5.0)
+## Damage source for spells/bolts. MAG-scaled; SpellDB replaces later.
+func bolt_dice() -> Dictionary:
+	return {"dice": 1, "sides": 8, "flat": DiceSystem.ability_mod(attributes["MAG"])}
 
+
+## LUCK homebrew: expands the crit window. +2 mod -> crit on 19-20, +4 -> 18-20.
+func crit_from() -> int:
+	var m := maxi(0, DiceSystem.ability_mod(attributes.get("LUCK", 10)))
+	return clampi(20 - floori(m / 2.0), 18, 20)
+
+
+func roll_damage(dice: Dictionary, crit := false) -> int:
+	var count: int = dice["dice"] * (2 if crit else 1)
+	return maxi(1, DiceSystem.roll(count, dice["sides"], dice["flat"]))
 
 ## Default turn for entities that never act; enemies override this.
 func take_turn() -> int:

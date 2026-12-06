@@ -44,7 +44,7 @@ func _refresh_ministats() -> void:
 	var lines := [
 		"%s — HP %d/%d" % [p.display_name, p.hp, p.max_hp()],
 		"Hunger %d (%s)" % [int(p.hunger), p.hunger_stage()],
-		"AC %d" % p.defense(),
+		"AC %d" % p.armor_class(),
 		"Day %d, %s" % [Game.day, Game.clock_text()],
 		"Gold %d" % p.gold,
 	]

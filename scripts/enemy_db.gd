@@ -47,6 +47,8 @@ static func make(id: String) -> Enemy:
 	e.display_name = d["name"]
 	e.color = d["color"]
 	e.attributes = d["attributes"].duplicate()
+	e.level = d.get("level", 1)
+	e.base_ac = d.get("base_ac", 10)
 	e.hp = e.max_hp()
 	e.mana = e.max_mana()
 	e.token_size = d.get("token_size", 1.0)

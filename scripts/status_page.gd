@@ -35,8 +35,8 @@ func refresh() -> void:
 	if not is_instance_valid(Game.player):
 		return
 	var p: Player = Game.player
-	_vitals.text = "HP  %d / %d\nMana  %d / %d\nStamina  %d / 100\nDefense  %d" % [
-		p.hp, p.max_hp(), int(p.mana), int(p.max_mana()), int(p.stamina), p.defense()]
+	_vitals.text = "HP  %d / %d\nMana  %d / %d\nStamina  %d / 100\nAC  %d" % [
+		p.hp, p.max_hp(), int(p.mana), int(p.max_mana()), int(p.stamina), p.armor_class()]
 	_survival.text = "Hunger  %d  (%s)\nCarry weight  %d / %d%s" % [
 		int(p.hunger), p.hunger_stage(), int(p.carry_weight()), p.carry_capacity(),
 		"\nENCUMBERED — accuracy and evasion reduced!" if p.encumbered() else ""]

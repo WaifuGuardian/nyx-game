@@ -42,7 +42,7 @@ func refresh() -> void:
 		return
 	for i in ATTR_ORDER.size():
 		_rows[i].text = "%s  %d" % [ATTR_NAMES[ATTR_ORDER[i]], Game.player.attributes[ATTR_ORDER[i]]]
-	_derived.text = "ATK  %d\nDEF  %d\nACC  %d\nEVA  %d\nCarry  %d / %d\nGold  %d" % [
-		Game.player.attack_power(), Game.player.defense(), Game.player.accuracy(),
-		Game.player.evasion(), int(Game.player.carry_weight()),
+	_derived.text = "ATK  %d\nAC  %d\nProf  %d\nCrit  %d-20\nCarry  %d / %d\nGold  %d" % [
+		Game.player.attack_bonus(), Game.player.armor_class(), Game.player.proficiency(),
+		Game.player.crit_from(), int(Game.player.carry_weight()),
 		Game.player.carry_capacity(), Game.player.gold]

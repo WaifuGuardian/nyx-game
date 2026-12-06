@@ -18,6 +18,12 @@ extends Resource
 @export var power := 0
 @export var nutrition := 0
 
+@export_group("Dice")
+@export var dice_count := 0         # how many dice; 0 = no dice roll
+@export var die_size := 0           # sides: 4, 6, 8, 10, 12, 20
+@export var flat_bonus := 0         # the "+2"
+@export var scaling_stat := ""      # "STR", "DEX", "spell_mod"...
+
 @export_group("Presentation")
 @export var doll_layer: Texture2D  # real texture, not a path string
 @export var icon: Texture2D

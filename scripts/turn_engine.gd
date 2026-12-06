@@ -1,8 +1,6 @@
 class_name TurnEngine
 ## The turn loop: player actions, enemy resolution, combat math, timing.
 
-const BASE_HIT := 75
-const CRIT_DIVISOR := 3  # LUCK / this = crit chance %
 const STEP_TIME := 0.05          # player step pacing
 const ENEMY_STEP_TIME := 0.012   # enemy phase pacing (cascades like dominoes)
 
@@ -140,39 +138,39 @@ static func attempt_move(g: GameState, e: Entity, dir: Vector2i) -> bool:
 
 
 static func attack(g: GameState, a: Entity, t: Entity) -> void:
-	var chance: int = clampi(BASE_HIT + a.accuracy() - t.evasion(), 35, 95)
-	if randi_range(0, 99) < chance:
-		var raw := randi_range(1, a.attack_power())
-		var dmg := maxi(1, raw - t.defense())
-		dmg = maxi(dmg, int(ceil(raw * 0.4)))   # mitigation floor: armor eats at most 60%
-		if randi_range(0, 99) < int(a.attributes.get("LUCK", 10)) / CRIT_DIVISOR:
-			dmg *= 2
-			g.post_message("CRITICAL! %s tears into the %s for %d!" % [a.display_name, t.display_name, dmg])
-		else:
-			g.post_message("%s hits %s for %d damage." % [a.display_name, t.display_name, dmg])
-		if t.guarding:
-			dmg = dmg / 2
-			t.guarding = false
-			g.post_message("%s's guard softens the blow!" % t.display_name)
-		t.take_damage(dmg)
-	else:
+	var r := DiceSystem.attack_roll(a.attack_bonus(), t.armor_class(), DiceSystem.NORMAL, a.crit_from())
+	if not r.hit:
 		g.post_message("%s swings at %s and misses." % [a.display_name, t.display_name])
+		return
+	var dmg: int = a.roll_damage(a.damage_dice(), r.crit)
+	if r.crit:
+		g.post_message("CRITICAL! %s tears into the %s for %d!" % [a.display_name, t.display_name, dmg])
+	else:
+		g.post_message("%s hits %s for %d damage." % [a.display_name, t.display_name, dmg])
+	if t.guarding:
+		dmg = int(dmg / 2.0)
+		t.guarding = false
+		g.post_message("%s's guard softens the blow!" % t.display_name)
+	t.take_damage(dmg)
 
 
 static func strike(g: GameState, a: Entity, t: Entity, mult: float, is_bolt := false) -> void:
 	var verb := "bolt" if is_bolt else "strike"
-	var chance: int = clampi(BASE_HIT + a.accuracy() - t.evasion(), 35, 95)
-	if randi_range(0, 99) >= chance:
+	var r := DiceSystem.attack_roll(a.attack_bonus(), t.armor_class(), DiceSystem.NORMAL, a.crit_from())
+	if not r.hit:
 		g.post_message("%s's %s misses the %s." % [a.display_name, verb, t.display_name])
 		return
-	var raw := randi_range(1, a.attack_power())
-	var dmg := maxi(1, raw - t.defense())
-	dmg = maxi(dmg, int(ceil(raw * 0.4)))  # mitigation floor: armor eats at most 60%
-	if randi_range(0, 99) < int(a.attributes.get("LUCK", 10)) / CRIT_DIVISOR:
-		dmg *= 2
+	var dmg: int = a.roll_damage(a.bolt_dice() if is_bolt else a.damage_dice(), r.crit)
+	if mult != 1.0:
+		dmg = int(dmg * mult)
+	if r.crit:
 		g.post_message("CRITICAL! %s's %s crushes the %s for %d!" % [a.display_name, verb, t.display_name, dmg])
 	else:
 		g.post_message("%s's %s hits the %s for %d." % [a.display_name, verb, t.display_name, dmg])
+	if t.guarding:
+		dmg = int(dmg / 2.0)
+		t.guarding = false
+		g.post_message("%s's guard softens the blow!" % t.display_name)
 	t.take_damage(dmg)
 
 
