@@ -410,16 +410,6 @@ func _try_pickup(cell: Vector2i) -> void:
 ## Central "give the player an item" logic — see inventory_system.gd.
 func _gain_item(item: Item) -> bool:
 	return InventorySystem.gain(self, item)
-	if player.carry_weight() + item.weight() > player.carry_capacity():
-		post_message("Too heavy to carry the %s." % item.display_name())
-		return false
-	if player.inventory.size() >= Player.MAX_INVENTORY:
-		post_message("Your pack is full.")
-		return false
-	player.inventory.append(item)
-	_bind_item_hotbar(item.id)
-	post_message("You pick up the %s." % item.display_name())
-	return true
 
 
 ## Items auto-bind to the first empty hotbar slot.
@@ -469,8 +459,8 @@ func _finish_pickup(g: GroundItem) -> void:
 
 func cast_scroll(item: Item, user: Entity) -> void:
 	match item.id:
-		"scroll_flames":
-			var power := int(item.def["power"] * ItemDB.QUALITY_MULT[item.quality])
+		"fire_scroll":
+			var power: int = item.scaled_power()
 			post_message("Flames burst around %s!" % user.display_name)
 			for e in entities.duplicate():
 				if is_instance_valid(e) and e != user and e.hostile:
@@ -632,7 +622,7 @@ func player_interact() -> void:
 				_render_cell(player.grid_pos)
 				post_message("The key turns. The vault breathes out cold, old air...")
 				for i in randi_range(2, 3):
-					var pool: Array[String] = ["potion_major", "sword", "armor_leather", "scroll_flames"]
+					var pool: Array[String] = ["potion_of_greater_healing", "shortsword_mundane", "chest_leather", "fire_scroll"]
 					var item := ItemDB.make(pool.pick_random(), randi_range(3, 5), 1)
 					if not _gain_item(item):
 						_spawn_ground_item(item, player.grid_pos)
@@ -644,7 +634,7 @@ func player_interact() -> void:
 
 ## Containers: roll the loot pool, straight into the pack (if it fits).
 func _open_chest() -> void:
-	var pool: Array[String] = ["potion", "potion_major", "scroll_flames", "meat", "camp_supplies"]
+	var pool: Array[String] = ["potion_of_healing", "potion_of_greater_healing", "fire_scroll", "meat", "camp_supplies"]
 	var id: String = pool.pick_random()
 	var quality := 2
 	var roll := randf()

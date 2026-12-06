@@ -2,7 +2,7 @@ class_name SaveSystem
 ## All persistence: save/load, and the game->JSON dict converters.
 
 const SAVE_PATH := "user://savegame.json"
-
+const SAVE_VERSION := 2
 
 static func has_save() -> bool:
 	return FileAccess.file_exists(SAVE_PATH)
@@ -28,6 +28,7 @@ static func save_game(g: GameState) -> void:
 		"quests_done": g.quests_done,
 		"dungeon_cache": _cache_to_dicts(g),
 		"dungeon_instance": g.dungeon_instance,
+		"version": SAVE_VERSION,
 	}
 	var f := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if f == null:
@@ -128,7 +129,7 @@ static func _dict_to_map(g: GameState, d: Dictionary) -> MapData:
 	for s in d["item_spawns"]:
 		m.item_spawns.append({
 			"pos": Vector2i(int(s["pos"][0]), int(s["pos"][1])),
-			"id": s["id"], "quality": int(s["quality"]), "count": int(s["count"])})
+			"id": ItemDB.resolve_id(s["id"]), "quality": int(s["quality"]), "count": int(s["count"])})
 	return m
 
 
@@ -162,13 +163,15 @@ static func _player_from_dict(g: GameState, d: Dictionary) -> void:
 	g.player.hp = int(d["hp"])
 	g.player.inventory.clear()
 	for itd in d["inventory"]:
-		g.player.inventory.append(ItemDB.make(itd["id"], int(itd["quality"]), int(itd["count"])))
+		g.player.inventory.append(ItemDB.make(ItemDB.resolve_id(itd["id"]), int(itd["quality"]), int(itd["count"])))
 	g.player.equipped.clear()
 	for slot in d["equipped"]:
 		var itd: Dictionary = d["equipped"][slot]
-		g.player.equipped[slot] = ItemDB.make(itd["id"], int(itd["quality"]), int(itd["count"]))
+		g.player.equipped[slot] = ItemDB.make(ItemDB.resolve_id(itd["id"]), int(itd["quality"]), int(itd["count"]))
 	g.player.hotbar.clear()
 	for slot in d.get("hotbar", []):
+		if slot["kind"] == "item":
+			slot["id"] = ItemDB.resolve_id(slot["id"])
 		g.player.hotbar.append(slot)
 	while g.player.hotbar.size() < 10:   # <- add: old saves had 9 slots
 		g.player.hotbar.append({"kind": "none", "id": ""})

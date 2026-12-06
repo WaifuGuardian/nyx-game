@@ -4,7 +4,7 @@
 
 [resource]
 script = ExtResource("1_j0cj2")
-id = "greater_healing_potion"
+id = "potion_of_greater_healing"
 display_name = "Greater Healing Potion"
 kind = "potion"
 value = 200

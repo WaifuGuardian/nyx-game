@@ -37,12 +37,12 @@ const DEFS: Dictionary = {
 			],
 		},
 		"stock": [
-			{"id": "potion", "quality": 2, "count": 5},
-			{"id": "potion_major", "quality": 2, "count": 2},
-			{"id": "sword", "quality": 3, "count": 1},
-			{"id": "armor_leather", "quality": 2, "count": 1},
+			{"id": "potion_of_healing", "quality": 2, "count": 5},
+			{"id": "potion_of_greater_healing", "quality": 2, "count": 2},
+			{"id": "shortsword_mundane", "quality": 3, "count": 1},
+			{"id": "chest_leather", "quality": 2, "count": 1},
 			{"id": "camp_supplies", "quality": 2, "count": 5},
-			{"id": "scroll_flames", "quality": 2, "count": 2},
+			{"id": "fire_scroll", "quality": 2, "count": 2},
 		],
 	},
 	"bone_merchant": {

@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cj6bgexuw4rb5"]
+
+[ext_resource type="Script" uid="uid://djti1ekwme8t" path="res://scripts/status_page.gd" id="1_lgsog"]
+
+[node name="StatusPage" type="Control" unique_id=1695290767]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Stack" type="VBoxContainer" parent="." unique_id=275413380]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 736.0
+offset_bottom = 396.0
+theme_override_constants/separation = 6
+
+[node name="VitalsLabel" type="Label" parent="Stack" unique_id=1367973760]
+layout_mode = 2
+
+[node name="SurvivalLabel" type="Label" parent="Stack" unique_id=172359378]
+layout_mode = 2
+
+[node name="WorldLabel" type="Label" parent="Stack" unique_id=1356317329]
+layout_mode = 2
+
+[node name="WealthLabel" type="Label" parent="Stack" unique_id=323293832]
+layout_mode = 2
+script = ExtResource("1_lgsog")

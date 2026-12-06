@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://16dfo2mbuw24"]
+
+[ext_resource type="Script" uid="uid://clrcwqjjf1btf" path="res://scripts/stats_page.gd" id="1_bxadt"]
+
+[node name="StatsPage" type="Control" unique_id=167108965]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bxadt")
+
+[node name="HBox" type="HBoxContainer" parent="." unique_id=1660284385]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 736.0
+offset_bottom = 396.0
+theme_override_constants/separation = 24
+
+[node name="AttrBox" type="VBoxContainer" parent="HBox" unique_id=1689423262]
+layout_mode = 2
+
+[node name="DerivedBox" type="VBoxContainer" parent="HBox" unique_id=694248204]
+layout_mode = 2
+
+[node name="DerivedLabel" type="Label" parent="HBox/DerivedBox" unique_id=652768388]
+layout_mode = 2

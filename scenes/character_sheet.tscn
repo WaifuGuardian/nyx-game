@@ -3,6 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://dfn3a6y3650vx" path="res://art/ui/PNG/Double/Border/panel-border-018.png" id="1_hrdcl"]
 [ext_resource type="Script" uid="uid://bwthblprhqdxb" path="res://scripts/character_sheet.gd" id="1_vvbld"]
 [ext_resource type="PackedScene" uid="uid://dma35miho2bl3" path="res://scenes/equipment_page.tscn" id="3_jqj34"]
+[ext_resource type="PackedScene" uid="uid://cj6bgexuw4rb5" path="res://scenes/status_page.tscn" id="4_645cv"]
+[ext_resource type="PackedScene" uid="uid://16dfo2mbuw24" path="res://scenes/stats_page.tscn" id="5_o5ukm"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8sr63"]
 bg_color = Color(0.36378744, 0.405382, 0.54403037, 1)
@@ -52,9 +54,65 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_8sr63")
 
+[node name="TabBar" type="HBoxContainer" parent="." unique_id=908653128]
+layout_mode = 0
+offset_left = 82.0
+offset_top = 495.0
+offset_right = 834.0
+offset_bottom = 531.0
+
+[node name="TabEquipment" type="Button" parent="TabBar" unique_id=650148152]
+layout_mode = 2
+focus_mode = 0
+text = "Equipment"
+
+[node name="TabStatus" type="Button" parent="TabBar" unique_id=755124735]
+layout_mode = 2
+focus_mode = 0
+text = "Status"
+
+[node name="TabStats" type="Button" parent="TabBar" unique_id=1010378769]
+layout_mode = 2
+focus_mode = 0
+text = "Stats"
+
+[node name="TabSkills" type="Button" parent="TabBar" unique_id=1479880311]
+layout_mode = 2
+focus_mode = 0
+text = "Skills"
+
 [node name="EquipmentPage" parent="." unique_id=1456343734 instance=ExtResource("3_jqj34")]
 layout_mode = 1
 offset_left = 30.0
 offset_top = 30.0
-offset_right = -18.0
-offset_bottom = -18.0
+offset_right = -178.0
+offset_bottom = -82.0
+
+[node name="SkillsPage" type="Control" parent="." unique_id=248955167]
+anchors_preset = 0
+offset_left = 30.0
+offset_top = 30.0
+offset_right = 782.0
+offset_bottom = 458.0
+
+[node name="ComingLabel" type="Label" parent="SkillsPage" unique_id=446792755]
+layout_mode = 0
+offset_left = 314.0
+offset_top = 471.0
+offset_right = 571.0
+offset_bottom = 494.0
+text = "Skills-Arriving with the spell book"
+
+[node name="StatusPage" parent="." unique_id=1695290767 instance=ExtResource("4_645cv")]
+layout_mode = 1
+offset_left = 30.0
+offset_top = 30.0
+offset_right = -178.0
+offset_bottom = -82.0
+
+[node name="StatsPage" parent="." unique_id=167108965 instance=ExtResource("5_o5ukm")]
+layout_mode = 1
+offset_left = 30.0
+offset_top = 30.0
+offset_right = -178.0
+offset_bottom = -82.0

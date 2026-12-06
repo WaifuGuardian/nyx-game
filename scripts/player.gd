@@ -34,8 +34,8 @@ func _init() -> void:
 	hp = max_hp()
 	mana = max_mana()
 	equipped = {
-		"chest": ItemDB.make("cloth_top"),
-		"legs": ItemDB.make("cloth_legs"),
+		"chest": ItemDB.make("nyx_top"),
+		"legs": ItemDB.make("nyx_legs"),
 	}
 	for id in ["power_strike", "cleave", "firebolt", "mend"]:
 		hotbar.append({"kind": "skill", "id": id})
@@ -149,7 +149,7 @@ func attack_power() -> int:
 	var atk := 0
 	var w: Item = equipped.get("weapon")
 	if w != null:
-		atk = int(w.def.get("atk", 0) * ItemDB.QUALITY_MULT[w.quality])
+		atk = w.scaled_atk()
 	return 1 + int(attributes["STR"] / 4.0) + atk
 
 
@@ -157,8 +157,8 @@ func defense() -> int:
 	var d: int = super.defense()
 	for slot in ["chest", "legs"]:
 		var a: Item = equipped.get(slot) as Item
-		if a != null and a.def.get("kind", "") == "armor":
-			d += int(a.def.get("def", 0) * ItemDB.QUALITY_MULT[a.quality])
+		if a != null and a.def.kind == "armor":
+			d += a.scaled_armor()
 	return d
 
 
@@ -229,20 +229,20 @@ func tick_skill_cooldowns() -> void:
 
 func use_item(index: int) -> void:
 	var item: Item = inventory[index]
-	match String(item.def["kind"]):
+	match item.def.kind:
 		"potion":
-			hp = mini(hp + int(item.def["heal"]), max_hp())
+			hp = mini(hp + item.def.heal, max_hp())
 			_consume(item)
-			Game.post_message("You drink the %s. (+%d HP)" % [item.display_name(), int(item.def["heal"])])
+			Game.post_message("You drink the %s. (+%d HP)" % [item.display_name(), item.def.heal])
 		"food":
-			eat(int(item.def["nutrition"]))
+			eat(item.def.nutrition)
 			_consume(item)
-			Game.post_message("You eat the %s. (+%d food)" % [item.display_name(), int(item.def["nutrition"])])
+			Game.post_message("You eat the %s. (+%d food)" % [item.display_name(), item.def.nutrition])
 		"scroll":
 			Game.cast_scroll(item, self)
 			_consume(item)
 		"weapon", "armor":
-			InventorySystem.equip(Game, index, String(item.def.slot))
+			InventorySystem.equip(Game, index, item.def.slot)
 		"supply":
 			Game.post_message("Camp supplies are used automatically when resting. (R)")
 		"material":

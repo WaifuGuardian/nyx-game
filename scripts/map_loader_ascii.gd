@@ -8,7 +8,7 @@ const TILE_CHARS := {
 }
 const ENEMY_CHARS := {"g": "goblin", "a": "archer", "k": "knight", "B": "warchief"}
 const NPC_CHARS := {"V": "elder", "S": "shopkeep", "P": "townsperson"}
-const ITEM_CHARS := {"!": "potion", "?": "scroll_flames", ")": "sword", "[": "armor_leather", "%": "meat"}
+const ITEM_CHARS := {"!": "potion_of_healing", "?": "fire_scroll", ")": "shortsword_mundane", "[": "chest_leather", "%": "meat"}
 const DUNGEON_CHARS := {
 	"D": "woods_dungeon",
 }
