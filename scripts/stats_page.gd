@@ -24,6 +24,7 @@ func _ready() -> void:
 	_build_attr_rows()
 	Game.inventory_changed.connect(refresh)
 	Game.equipment_changed.connect(refresh)
+	Game.stats_changed.connect(refresh)
 
 
 func _build_attr_rows() -> void:

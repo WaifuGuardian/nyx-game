@@ -122,6 +122,7 @@ func tick_resources(waiting: int = 0) -> void:
 	stamina = minf(stamina + st_gain, 100.0)
 	mana = minf(mana + 0.5, max_mana())
 	queue_redraw()
+	Game.stats_changed.emit()
 
 
 # --- Combat / lifecycle ---------------------------------------------------

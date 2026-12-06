@@ -119,6 +119,7 @@ func hunger_stage_message(stage: String) -> String:
 
 func eat(nutrition: int) -> void:
 	hunger = minf(hunger + float(nutrition), 100.0)
+	Game.stats_changed.emit()
 
 
 func count_item(id: String) -> int:
@@ -205,6 +206,7 @@ func gain_xp(amount: int) -> void:
 		xp -= xp_to_next()
 		level += 1
 		_level_up()
+	Game.stats_changed.emit()
 
 
 func xp_to_next() -> int:
@@ -217,6 +219,7 @@ func _level_up() -> void:
 		attributes["STR"] += 1
 	hp = mini(hp + 5, max_hp())
 	Game.post_message("Nyx reaches level %d! (+1 CON)" % level)
+	Game.stats_changed.emit()
 
 
 func tick_skill_cooldowns() -> void:

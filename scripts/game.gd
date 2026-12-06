@@ -46,7 +46,7 @@ signal time_passed(minutes: int)
 signal inventory_changed
 signal equipment_changed
 signal hotbar_changed
-
+signal stats_changed
 var turn := 0
 var busy := false
 var inventory_open := false
@@ -693,6 +693,7 @@ func player_rest() -> void:
 	elif is_instance_valid(player) and player.alive:
 		post_message("The rest is broken off.")
 	busy = false
+	stats_changed.emit()
 
 func player_use_item(index: int) -> void:
 	if busy or not is_instance_valid(player) or not player.alive:

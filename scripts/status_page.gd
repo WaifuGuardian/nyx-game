@@ -27,6 +27,8 @@ func _ready() -> void:
 
 	Game.inventory_changed.connect(refresh)
 	Game.equipment_changed.connect(refresh)
+	Game.stats_changed.connect(refresh)
+	Game.time_passed.connect(refresh)
 
 
 func refresh() -> void:
