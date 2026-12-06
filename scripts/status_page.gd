@@ -31,7 +31,7 @@ func _ready() -> void:
 	Game.time_passed.connect(refresh)
 
 
-func refresh() -> void:
+func refresh(_source: Variant = null) -> void:
 	if not is_instance_valid(Game.player):
 		return
 	var p: Player = Game.player

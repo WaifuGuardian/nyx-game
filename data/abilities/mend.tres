@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3 uid="uid://y1jvhvcqkmvx"]
+
+[ext_resource type="Script" uid="uid://dss6nqdi5sgye" path="res://scripts/ability_def.gd" id="1_xy2xp"]
+
+[resource]
+script = ExtResource("1_xy2xp")
+id = "mend"
+display_name = "Mend"
+ability_type = "spell"
+classes = Array[String](["bard"])
+mana_cost = 3
+cooldown = 2
+delivery = "heal"
+dice_count = 1
+die_size = 6
+scaling_stat = "CHA"
+metadata/_custom_type_script = "uid://dss6nqdi5sgye"

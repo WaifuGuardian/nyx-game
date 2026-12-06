@@ -24,9 +24,9 @@ func _ready() -> void:
 	v.add_child(_btn("Resume", toggle))
 	v.add_child(_btn("Load Game", func() -> void:
 		Game.boot_mode = "load"
-		get_tree().change_scene_to_file("res://Main.tscn")))
+		get_tree().change_scene_to_file("res://scenes/Main.tscn")))
 	v.add_child(_btn("Main Menu", func() -> void:
-		get_tree().change_scene_to_file("res://MainMenu.tscn")))
+		get_tree().change_scene_to_file("res://scenes/MainMenu.tscn")))
 	v.add_child(_btn("Exit Game", func() -> void: get_tree().quit()))
 
 

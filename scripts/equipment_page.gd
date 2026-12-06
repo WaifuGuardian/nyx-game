@@ -37,7 +37,7 @@ func _refresh() -> void:
 		views[i].set_entry(Game.player.inventory[i] if i < Game.player.inventory.size() else null, i)
 	_refresh_ministats()
 
-func _refresh_ministats() -> void:
+func _refresh_ministats(_minutes := 0) -> void:
 	if not is_instance_valid(Game.player):
 		return
 	var p: Player = Game.player

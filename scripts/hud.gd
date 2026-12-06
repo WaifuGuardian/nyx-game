@@ -79,7 +79,8 @@ func _process(_delta: float) -> void:
 		var slot: Dictionary = p.hotbar[i]
 		var label := "--"
 		if slot["kind"] == "skill":
-			label = SkillDB.DEFS[slot["id"]]["name"]
+			var def: AbilityDef = AbilityDB.DEFS[slot["id"]]
+			label = def.display_name
 			if p.skill_cooldowns.get(slot["id"], 0) > 0:
 				label += "(%d)" % p.skill_cooldowns[slot["id"]]
 		elif slot["kind"] == "item":

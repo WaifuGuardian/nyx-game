@@ -37,7 +37,7 @@ func _build_attr_rows() -> void:
 		_rows.append(row)
 
 
-func refresh() -> void:
+func refresh(_source: Variant = null) -> void:
 	if not is_instance_valid(Game.player):
 		return
 	for i in ATTR_ORDER.size():

@@ -71,14 +71,19 @@ func _refresh() -> void:
 		var key_label := "%d" % (i + 1) if i < 9 else "0"
 		match slot["kind"]:
 			"skill":
-				var def: Dictionary = SkillDB.DEFS[slot["id"]]
-				var label: String = def["name"]
+				var def: AbilityDef = AbilityDB.DEFS[slot["id"]]
+				var label: String = def.display_name
 				var cd: int = p.skill_cooldowns.get(slot["id"], 0)
 				if cd > 0:
 					label += " (%d)" % cd
 				btn.text = "%s\n%s" % [key_label, label]
-				btn.tooltip_text = "%s\nCosts %d %s, %d turn cooldown." % [
-					def["name"], int(def["cost"]), def["cost_type"], int(def["cooldown"])]
+				var costs := []
+				if def.stamina_cost > 0:
+					costs.append("%d stamina" % def.stamina_cost)
+				if def.mana_cost > 0:
+					costs.append("%d mana" % def.mana_cost)
+				btn.tooltip_text = "%s\nCosts %s, %d turn cooldown." % [
+					def.display_name, ", ".join(costs) if costs.size() > 0 else "nothing", int(def.cooldown)]
 			"item":
 				var shown := ""
 				for it in p.inventory:

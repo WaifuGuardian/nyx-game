@@ -11,6 +11,7 @@ var attributes: Dictionary = {
 	"STR": 10, "CON": 10, "DEX": 10, "PER": 10,
 	"WIL": 10, "MAG": 10, "LUCK": 10, "CHA": 10,
 }
+var statuses: Array[Dictionary] = []   # {"id": String, "magnitude": int, "turns": int}
 var level := 1
 var base_ac := 10
 var hp: int = 20:
@@ -76,8 +77,6 @@ func set_face(path: String) -> void:
 	queue_redraw()
 
 
-# --- Derived stats (all read from attributes) ---------------------------
-
 # --- Derived stats (d20 — see DiceSystem) --------------------------------
 
 func max_hp() -> int:
@@ -101,7 +100,7 @@ func attack_bonus() -> int:
 
 
 func armor_class() -> int:
-	return base_ac + DiceSystem.ability_mod(attributes["DEX"])
+	return base_ac + DiceSystem.ability_mod(attributes["DEX"]) + status_total("ac_bonus")
 
 
 ## Damage source for melee/weapon attacks. Players override (weapon-aware).
@@ -128,7 +127,42 @@ func roll_damage(dice: Dictionary, crit := false) -> int:
 func take_turn() -> int:
 	return 100
 
+# --- Status effects (lite) ------------------------------------------------
 
+func has_status(id: String) -> bool:
+	for s in statuses:
+		if s["id"] == id:
+			return true
+	return false
+
+
+func status_total(id: String) -> int:
+	var total := 0
+	for s in statuses:
+		if s["id"] == id:
+			total += s["magnitude"]
+	return total
+
+
+func apply_status(id: String, magnitude := 0, turns := 1) -> void:
+	for s in statuses:
+		if s["id"] == id:
+			s["magnitude"] = maxi(s["magnitude"], magnitude)   # refresh: never shrink
+			s["turns"] = maxi(s["turns"], turns)
+			return
+	statuses.append({"id": id, "magnitude": magnitude, "turns": turns})
+
+
+func tick_statuses() -> void:
+	for s in statuses.duplicate():
+		s["turns"] -= 1
+		if s["turns"] <= 0:
+			statuses.erase(s)
+
+func remove_status(id: String) -> void:
+	for s in statuses.duplicate():
+		if s["id"] == id:
+			statuses.erase(s)
 # --- Resource ticks -------------------------------------------------------
 
 ## waiting: 0 = normal tick, 1 = guarding, 2 = waiting (full stop)

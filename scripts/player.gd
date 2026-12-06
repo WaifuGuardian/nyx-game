@@ -68,6 +68,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		if event.keycode == KEY_G:
 			Game.player_guard()
+		elif event.keycode == KEY_F2:
+			if has_status("weapon_resist"):
+				remove_status("weapon_resist")
+			else:
+				apply_status("weapon_resist", 1, 3)
+				Game.post_message("Blade Ward-ish shimmer surrounds Nyx. (debug, 3 rounds)")
 		elif event.keycode == KEY_ENTER:
 			Game.player_interact()
 		elif event.keycode == KEY_X:
@@ -216,6 +222,7 @@ func tick_skill_cooldowns() -> void:
 	for k in skill_cooldowns:
 		if skill_cooldowns[k] > 0:
 			skill_cooldowns[k] -= 1
+	Game.hotbar_changed.emit()
 
 
 # --- Items ------------------------------------------------------------

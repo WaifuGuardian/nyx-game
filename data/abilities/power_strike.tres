@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3 uid="uid://hpdusajs2jtk"]
+
+[ext_resource type="Script" uid="uid://dss6nqdi5sgye" path="res://scripts/ability_def.gd" id="1_tnxfb"]
+
+[resource]
+script = ExtResource("1_tnxfb")
+id = "power_strike"
+display_name = "Power Strike"
+description = "Melee Strike. Weapon dmg +1d6 bonus damage."
+classes = Array[String](["bard"])
+stamina_cost = 8
+cooldown = 3
+damage_source = "weapon"
+bonus_dice_count = 1
+bonus_die_size = 6
+metadata/_custom_type_script = "uid://dss6nqdi5sgye"

@@ -105,6 +105,9 @@ static func resolve_enemy_turns(g: GameState) -> void:
 			actions += 1
 		if is_instance_valid(e):
 			e.tick_resources()
+	for e in g.entities:
+		if is_instance_valid(e):
+			e.tick_statuses()
 	g._fast = false
 
 
@@ -138,11 +141,14 @@ static func attempt_move(g: GameState, e: Entity, dir: Vector2i) -> bool:
 
 
 static func attack(g: GameState, a: Entity, t: Entity) -> void:
-	var r := DiceSystem.attack_roll(a.attack_bonus(), t.armor_class(), DiceSystem.NORMAL, a.crit_from())
+	var adv: int = DiceSystem.DIS if a.has_status("disadvantage") else DiceSystem.NORMAL
+	var r := DiceSystem.attack_roll(a.attack_bonus(), t.armor_class(), adv, a.crit_from())
 	if not r.hit:
 		g.post_message("%s swings at %s and misses." % [a.display_name, t.display_name])
 		return
 	var dmg: int = a.roll_damage(a.damage_dice(), r.crit)
+	if t.has_status("weapon_resist"):
+		dmg = int(dmg / 2.0)
 	if r.crit:
 		g.post_message("CRITICAL! %s tears into the %s for %d!" % [a.display_name, t.display_name, dmg])
 	else:
@@ -156,11 +162,14 @@ static func attack(g: GameState, a: Entity, t: Entity) -> void:
 
 static func strike(g: GameState, a: Entity, t: Entity, mult: float, is_bolt := false) -> void:
 	var verb := "bolt" if is_bolt else "strike"
-	var r := DiceSystem.attack_roll(a.attack_bonus(), t.armor_class(), DiceSystem.NORMAL, a.crit_from())
+	var adv: int = DiceSystem.DIS if a.has_status("disadvantage") else DiceSystem.NORMAL
+	var r := DiceSystem.attack_roll(a.attack_bonus(), t.armor_class(), adv, a.crit_from())
 	if not r.hit:
 		g.post_message("%s's %s misses the %s." % [a.display_name, verb, t.display_name])
 		return
 	var dmg: int = a.roll_damage(a.bolt_dice() if is_bolt else a.damage_dice(), r.crit)
+	if t.has_status("weapon_resist"):
+		dmg = int(dmg / 2.0)
 	if mult != 1.0:
 		dmg = int(dmg * mult)
 	if r.crit:

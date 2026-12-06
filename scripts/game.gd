@@ -126,63 +126,20 @@ func use_hotbar(index: int) -> void:
 
 
 func _cast_skill(id: String) -> void:
-	var def: Dictionary = SkillDB.DEFS[id]
+	var def: AbilityDef = AbilityDB.DEFS[id]
 	if player.skill_cooldowns.get(id, 0) > 0:
-		post_message("%s is not ready. (%d turns)" % [def["name"], player.skill_cooldowns[id]])
+		post_message("%s is not ready. (%d turns)" % [def.display_name, player.skill_cooldowns[id]])
 		return
-	var cost: int = def["cost"]
-	if def["cost_type"] == "stamina":
-		if player.stamina < cost:
-			post_message("Not enough stamina for %s." % def["name"])
-			return
-		player.stamina -= cost
-	else:
-		if player.mana < cost:
-			post_message("Not enough mana for %s." % def["name"])
-			return
-		player.mana -= cost
-	player.skill_cooldowns[id] = def["cooldown"]
+	if not AbilitySystem.can_pay(self, player, def):
+		return
+	AbilitySystem.pay(player, def)
+	player.skill_cooldowns[id] = def.cooldown
 	busy = true
 	if player.meditating:
 		player.meditating = false
 		post_message("Nyx breaks her meditation.")
 	player.guarding = false
-	match def["kind"]:
-		"melee":
-			var target_cell: Vector2i = player.grid_pos + player.facing
-			var t := entity_at(target_cell)
-			if t != null and t.hostile:
-				_strike(player, t, def["mult"])
-			else:
-				post_message("%s strikes the air!" % def["name"])
-		"aoe8":
-			var hit_any := false
-			for d in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT,
-					Vector2i(1, 1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(-1, -1)]:
-				var t := entity_at(player.grid_pos + d)
-				if t != null and t.hostile:
-					_strike(player, t, def["mult"])
-					hit_any = true
-			if not hit_any:
-				post_message("%s whirls through empty air!" % def["name"])
-		"bolt":
-			var hit_any := false
-			for i in int(def["range"]):
-				var cell: Vector2i = player.grid_pos + player.facing * (i + 1)
-				if not is_walkable(cell):
-					post_message("The bolt splashes against a wall.")
-					break
-				var t := entity_at(cell)
-				if t != null and t.hostile:
-					_strike(player, t, def["mult"], true)
-					hit_any = true
-					break
-			if not hit_any:
-				post_message("The bolt flies into the dark.")
-		"heal":
-			player.hp = mini(player.hp + int(def["amount"]), player.max_hp())
-			post_message("Mend knits Nyx's wounds. (+%d HP)" % int(def["amount"]))
-	await get_tree().create_timer(0.08).timeout
+	await AbilitySystem.resolve(self, player, def)
 	player.tick_resources()
 	player.tick_skill_cooldowns()
 	await _resolve_enemy_turns()
