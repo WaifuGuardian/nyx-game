@@ -43,6 +43,9 @@ const DUNGEON_GRACE_MINUTES := 1440   # 24 in-game hours before the dungeon forg
 
 signal message_posted(text: String)
 signal time_passed(minutes: int)
+signal inventory_changed
+signal equipment_changed
+signal hotbar_changed
 
 var turn := 0
 var busy := false
@@ -116,6 +119,7 @@ func use_hotbar(index: int) -> void:
 				player_use_item(i)
 				return
 		post_message("Nothing left of that.")
+	hotbar_changed.emit()
 
 
 func _cast_skill(id: String) -> void:
@@ -181,6 +185,7 @@ func _cast_skill(id: String) -> void:
 	await _resolve_enemy_turns()
 	turn += 1
 	busy = false
+	hotbar_changed.emit()
 
 
 
@@ -402,17 +407,9 @@ func _try_pickup(cell: Vector2i) -> void:
 		ground_items.erase(cell)
 		g.queue_free()
 
-
-## Central "give the player an item" logic: stacks merge, weight/cap checks,
-## hotbar auto-bind. Returns false if it couldn't fit.
+## Central "give the player an item" logic — see inventory_system.gd.
 func _gain_item(item: Item) -> bool:
-	if item.stackable():
-		for it in player.inventory:
-			if it.id == item.id and it.quality == item.quality:
-				it.count += item.count
-				post_message("You pick up the %s. (x%d)" % [item.display_name(), it.count])
-				_bind_item_hotbar(item.id)
-				return true
+	return InventorySystem.gain(self, item)
 	if player.carry_weight() + item.weight() > player.carry_capacity():
 		post_message("Too heavy to carry the %s." % item.display_name())
 		return false
@@ -442,16 +439,19 @@ func hotbar_item_lost(id: String) -> void:
 		for i in player.hotbar.size():
 			if player.hotbar[i]["kind"] == "item" and player.hotbar[i]["id"] == id:
 				player.hotbar[i] = {"kind": "none", "id": ""}
+	hotbar_changed.emit()
 
 func hotbar_clear_slot(index: int) -> void:
 	if index >= player.hotbar.size():
 		return
 	player.hotbar[index] = {"kind": "none", "id": ""}
+	hotbar_changed.emit()
 
 func hotbar_bind_item(pack_index: int, slot_index: int) -> void:
 	if pack_index >= player.inventory.size() or slot_index >= player.hotbar.size():
 		return
 	player.hotbar[slot_index] = {"kind": "item", "id": player.inventory[pack_index].id}
+	hotbar_changed.emit()
 
 
 func hotbar_move(from: int, to: int) -> void:
@@ -460,6 +460,7 @@ func hotbar_move(from: int, to: int) -> void:
 	var tmp: Dictionary = player.hotbar[from]
 	player.hotbar[from] = player.hotbar[to]
 	player.hotbar[to] = tmp
+	hotbar_changed.emit()
 
 func _finish_pickup(g: GroundItem) -> void:
 	ground_items.erase(g.grid_pos)
@@ -722,34 +723,10 @@ func player_use_item(index: int) -> void:
 
 
 func drop_item(index: int) -> void:
-	if not is_instance_valid(player) or not player.alive:
-		return
-	if index >= player.inventory.size():
-		return
-	var item: Item = player.inventory[index]
-	if ground_items.has(player.grid_pos):
-		post_message("No room to drop that here.")
-		return
-	var g := GroundItem.new()
-	g.item = item
-	g.grid_pos = player.grid_pos
-	ground_items[player.grid_pos] = g
-	add_child(g)
-	player.inventory.remove_at(index)
-	post_message("You drop the %s." % item.display_name())
+	InventorySystem.drop(self, index)
+
 func unequip_slot(slot: String) -> void:
-	if not is_instance_valid(player):
-		return
-	var it: Item = player.equipped.get(slot)
-	if it == null:
-		return
-	if player.inventory.size() >= Player.MAX_INVENTORY:
-		post_message("Your pack is full — can't unequip.")
-		return
-	player.equipped.erase(slot)
-	player.inventory.append(it)
-	_bind_item_hotbar(it.id)
-	post_message("You unequip the %s." % it.display_name())
+	InventorySystem.unequip(self, slot)
 
 func _talk_to(v: Villager) -> void:
 	if v.def.has("root"):
@@ -955,6 +932,7 @@ func shop_buy(v: Villager, index: int) -> void:
 	player.inventory.append(item)
 	_bind_item_hotbar(item.id)
 	post_message("You buy the %s for %d g." % [item.display_name(), price])
+	inventory_changed.emit()
 
 
 func shop_sell(v: Villager, index: int) -> void:
@@ -977,3 +955,4 @@ func shop_sell(v: Villager, index: int) -> void:
 	else:
 		player.inventory.remove_at(index)
 	post_message("You sell the %s for %d g." % [item.display_name(), price])
+	inventory_changed.emit()

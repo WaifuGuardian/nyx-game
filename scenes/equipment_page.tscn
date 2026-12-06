@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://dma35miho2bl3"]
 
 [ext_resource type="Texture2D" uid="uid://cy62vsixm6euf" path="res://art/doll/nyx_doll.png" id="1_5wk6u"]
+[ext_resource type="Script" uid="uid://b734i8qjgrbuo" path="res://scripts/equipment_page.gd" id="1_ft1wg"]
+[ext_resource type="Script" uid="uid://ea1jdpwww6m7" path="res://scripts/slot.gd" id="2_q2e74"]
 [ext_resource type="Texture2D" uid="uid://yhk4711osb8s" path="res://art/doll/nyxs_skirt.png" id="2_ty4bv"]
 [ext_resource type="Texture2D" uid="uid://c6e2v7t5cyf52" path="res://art/doll/nyxs_blouse.png" id="3_ft1wg"]
 
@@ -18,12 +20,6 @@
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_03bbu"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8sr63"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pa6o6"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fym7b"]
-
 [node name="EquipmentPage" type="Control" unique_id=1456343734]
 layout_mode = 3
 anchors_preset = 15
@@ -31,6 +27,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_ft1wg")
 
 [node name="Row" type="HBoxContainer" parent="." unique_id=684061798]
 layout_mode = 0
@@ -45,36 +42,43 @@ layout_mode = 2
 custom_minimum_size = Vector2(88, 56)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_bd8xr")
+script = ExtResource("2_q2e74")
 
 [node name="SlotFace" type="Panel" parent="Row/SlotColLeft" unique_id=569847037]
 custom_minimum_size = Vector2(88, 56)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_2fhp1")
+script = ExtResource("2_q2e74")
 
 [node name="SlotEars" type="Panel" parent="Row/SlotColLeft" unique_id=815336664]
 custom_minimum_size = Vector2(88, 56)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_3hb4s")
+script = ExtResource("2_q2e74")
 
 [node name="SlotNeck" type="Panel" parent="Row/SlotColLeft" unique_id=212450548]
 custom_minimum_size = Vector2(88, 56)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_cwqwt")
+script = ExtResource("2_q2e74")
 
 [node name="SlotChest" type="Panel" parent="Row/SlotColLeft" unique_id=377386867]
 custom_minimum_size = Vector2(88, 56)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_h8e61")
+script = ExtResource("2_q2e74")
 
 [node name="SlotArms" type="Panel" parent="Row/SlotColLeft" unique_id=727615921]
 custom_minimum_size = Vector2(88, 56)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_km4j8")
+script = ExtResource("2_q2e74")
 
 [node name="SlotHands" type="Panel" parent="Row/SlotColLeft" unique_id=234817936]
 custom_minimum_size = Vector2(88, 56)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_03bbu")
+script = ExtResource("2_q2e74")
 
 [node name="DollZone" type="Control" parent="Row" unique_id=1050957191]
 custom_minimum_size = Vector2(200, 400)
@@ -129,36 +133,43 @@ offset_transform_visual_only = false
 custom_minimum_size = Vector2(88, 56)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_bd8xr")
+script = ExtResource("2_q2e74")
 
 [node name="SlotLegs" type="Panel" parent="Row/SlotColRIght" unique_id=1203014098]
 custom_minimum_size = Vector2(88, 56)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_bd8xr")
+script = ExtResource("2_q2e74")
 
 [node name="SlotFeet" type="Panel" parent="Row/SlotColRIght" unique_id=791823684]
 custom_minimum_size = Vector2(88, 56)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_bd8xr")
+script = ExtResource("2_q2e74")
 
 [node name="SlotMain" type="Panel" parent="Row/SlotColRIght" unique_id=921316335]
 custom_minimum_size = Vector2(88, 56)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_bd8xr")
+script = ExtResource("2_q2e74")
 
 [node name="SlotOffhand" type="Panel" parent="Row/SlotColRIght" unique_id=1820713]
 custom_minimum_size = Vector2(88, 56)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_bd8xr")
+script = ExtResource("2_q2e74")
 
 [node name="SlotRing1" type="Panel" parent="Row/SlotColRIght" unique_id=1244814016]
 custom_minimum_size = Vector2(88, 56)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_bd8xr")
+script = ExtResource("2_q2e74")
 
 [node name="SlotRing2" type="Panel" parent="Row/SlotColRIght" unique_id=428784403]
 custom_minimum_size = Vector2(88, 56)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_bd8xr")
+script = ExtResource("2_q2e74")
 
 [node name="RightCol" type="VBoxContainer" parent="Row" unique_id=1867094579]
 custom_minimum_size = Vector2(300, 400)
@@ -203,126 +214,3 @@ text = "Inventory"
 layout_mode = 2
 size_flags_vertical = 3
 columns = 6
-
-[node name="Slot1" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1495888899]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-
-[node name="Slot2" type="Panel" parent="Row/RightCol/InvGrid" unique_id=869165598]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-
-[node name="Slot3" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1820923565]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-
-[node name="Slot4" type="Panel" parent="Row/RightCol/InvGrid" unique_id=312394601]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-
-[node name="Slot5" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1997927819]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_8sr63")
-
-[node name="Slot6" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1772859724]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-
-[node name="Slot7" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1235069830]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-
-[node name="Slot8" type="Panel" parent="Row/RightCol/InvGrid" unique_id=322523058]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-
-[node name="Slot9" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1517314226]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-
-[node name="Slot10" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1327077996]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-
-[node name="Slot11" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1313537725]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-
-[node name="Slot12" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1681803560]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-
-[node name="Slot13" type="Panel" parent="Row/RightCol/InvGrid" unique_id=484814406]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_pa6o6")
-
-[node name="Slot14" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1709905168]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-
-[node name="Slot15" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1704937513]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-
-[node name="Slot16" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1210458798]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_fym7b")
-
-[node name="Slot17" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1079637318]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-
-[node name="Slot18" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1549031443]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-
-[node name="Slot19" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1182323794]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-
-[node name="Slot20" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1615232475]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-
-[node name="Slot21" type="Panel" parent="Row/RightCol/InvGrid" unique_id=172752138]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-
-[node name="Slot22" type="Panel" parent="Row/RightCol/InvGrid" unique_id=391991911]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-
-[node name="Slot23" type="Panel" parent="Row/RightCol/InvGrid" unique_id=233403147]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-
-[node name="Slot24" type="Panel" parent="Row/RightCol/InvGrid" unique_id=41439460]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-
-[node name="Slot25" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1249586829]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-
-[node name="Slot26" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1701705188]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-
-[node name="Slot27" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1449662705]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-
-[node name="Slot28" type="Panel" parent="Row/RightCol/InvGrid" unique_id=1004532304]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-
-[node name="Slot29" type="Panel" parent="Row/RightCol/InvGrid" unique_id=862194203]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2
-
-[node name="Slot30" type="Panel" parent="Row/RightCol/InvGrid" unique_id=475123503]
-custom_minimum_size = Vector2(36, 36)
-layout_mode = 2

@@ -20,51 +20,45 @@ func _ready() -> void:
 		btn.focus_mode = Control.FOCUS_NONE
 		btn.gui_input.connect(func(ev: InputEvent) -> void:
 			if ev is InputEventMouseButton and ev.pressed \
-					and ev.button_index == MOUSE_BUTTON_LEFT \
-					and ev.shift_pressed:
+					and ev.button_index == MOUSE_BUTTON_LEFT and ev.shift_pressed:
 				Game.hotbar_clear_slot(i))
+		var idx := i
 		btn.set_drag_forwarding(
 			func(_pos: Vector2) -> Variant:
-				var slot: Dictionary = Game.player.hotbar[i]
+				var slot: Dictionary = Game.player.hotbar[idx]
 				if slot["kind"] == "none":
 					return null
 				var preview := Label.new()
-				preview.text = "%d" % (i + 1) if i < 9 else "0"
-				btn.set_drag_preview(preview)     # <- on the button, not self
-				return {"from_hotbar": i},
+				preview.text = "%d" % (idx + 1) if idx < 9 else "0"
+				btn.set_drag_preview(preview)
+				return {"src": Drag.HOTBAR, "index": idx},
 			func(_pos: Vector2, data: Variant) -> bool:
 				return _can_drop(data),
 			func(_pos: Vector2, data: Variant) -> void:
-				_drop(i, data))
-		btn.pressed.connect(func() -> void: Game.use_hotbar(i))
+				_drop(idx, data))
+		btn.pressed.connect(func() -> void: Game.use_hotbar(idx))
 		bar.add_child(btn)
 		slots.append(btn)
-
-
-func _drag_data(i: int) -> Variant:
-	var slot: Dictionary = Game.player.hotbar[i]
-	if slot["kind"] == "none":
-		return null
-	var preview := Label.new()
-	preview.text = "%d" % (i + 1) if i < 9 else "0"
-	slots[i].set_drag_preview(preview)
-	return {"from_hotbar": i}
+	Game.hotbar_changed.connect(_refresh)
+	Game.inventory_changed.connect(_refresh)
+	_refresh()
 
 
 func _can_drop(data: Variant) -> bool:
-	return data is Dictionary and (data.has("from_pack") or data.has("from_hotbar"))
+	if not (data is Dictionary):
+		return false
+	var src: String = String(data.get("src", ""))
+	if src == Drag.PACK:
+		return int(data.get("index", -1)) < Game.player.inventory.size()
+	return src == Drag.HOTBAR
 
 
 func _drop(i: int, data: Variant) -> void:
-	if data.has("from_pack"):
-		Game.hotbar_bind_item(data["from_pack"], i)
-	elif data.has("from_hotbar"):
-		Game.hotbar_move(data["from_hotbar"], i)
-	_refresh()
-
-
-func _process(_delta: float) -> void:
-	_refresh()
+	var src: String = String(data.get("src", ""))
+	if src == Drag.PACK:
+		Game.hotbar_bind_item(int(data["index"]), i)
+	elif src == Drag.HOTBAR:
+		Game.hotbar_move(int(data["index"]), i)
 
 
 func _refresh() -> void:

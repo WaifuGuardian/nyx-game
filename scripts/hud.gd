@@ -38,8 +38,10 @@ func _ready() -> void:
 	add_child(Game.dialogue_ui)
 	Game.shop_ui = ShopUi.new()
 	add_child(Game.shop_ui)
-	var inv_ui := InventoryUi.new()
-	add_child(inv_ui)
+	var pack_layer := CanvasLayer.new()
+	pack_layer.layer = 20
+	add_child(pack_layer)
+	pack_layer.add_child(preload("res://scenes/pack_window.tscn").instantiate())
 	var sheet_layer := CanvasLayer.new()
 	sheet_layer.layer = 20
 	add_child(sheet_layer)

@@ -242,14 +242,7 @@ func use_item(index: int) -> void:
 			Game.cast_scroll(item, self)
 			_consume(item)
 		"weapon", "armor":
-			var slot: String = item.def.get("slot", "chest")
-			var old: Item = equipped.get(slot)
-			equipped[slot] = item
-			if old != null:
-				inventory[index] = old
-			else:
-				inventory.erase(item)
-			Game.post_message("You equip the %s." % item.display_name())
+			InventorySystem.equip(Game, index, String(item.def.slot))
 		"supply":
 			Game.post_message("Camp supplies are used automatically when resting. (R)")
 		"material":
@@ -265,6 +258,7 @@ func _consume(item: Item) -> void:
 	else:
 		inventory.erase(item)
 		Game.hotbar_item_lost(item.id)
+	Game.inventory_changed.emit()
 
 
 func die() -> void:
