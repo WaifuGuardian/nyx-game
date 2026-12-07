@@ -29,6 +29,7 @@ extends Resource
 @export var bonus_dice_count := 0             # the rider: spellblade's elemental bite
 @export var bonus_die_size := 0
 @export var bonus_stat := ""
+@export var damage_type := "physical"
 
 @export_group("Status (dormant until the status-effects session)")
 @export var applies_status := ""

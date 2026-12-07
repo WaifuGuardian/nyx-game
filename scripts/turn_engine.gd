@@ -147,17 +147,15 @@ static func attack(g: GameState, a: Entity, t: Entity) -> void:
 		g.post_message("%s swings at %s and misses." % [a.display_name, t.display_name])
 		return
 	var dmg: int = a.roll_damage(a.damage_dice(), r.crit)
-	if t.has_status("weapon_resist"):
-		dmg = int(dmg / 2.0)
-	if r.crit:
-		g.post_message("CRITICAL! %s tears into the %s for %d!" % [a.display_name, t.display_name, dmg])
-	else:
-		g.post_message("%s hits %s for %d damage." % [a.display_name, t.display_name, dmg])
 	if t.guarding:
 		dmg = int(dmg / 2.0)
 		t.guarding = false
 		g.post_message("%s's guard softens the blow!" % t.display_name)
-	t.take_damage(dmg)
+	var applied: int = t.take_damage(dmg, a.attack_damage_type())
+	if r.crit:
+		g.post_message("CRITICAL! %s tears into the %s for %d!" % [a.display_name, t.display_name, applied])
+	else:
+		g.post_message("%s hits %s for %d damage." % [a.display_name, t.display_name, applied])
 
 
 static func strike(g: GameState, a: Entity, t: Entity, mult: float, is_bolt := false) -> void:
@@ -168,19 +166,17 @@ static func strike(g: GameState, a: Entity, t: Entity, mult: float, is_bolt := f
 		g.post_message("%s's %s misses the %s." % [a.display_name, verb, t.display_name])
 		return
 	var dmg: int = a.roll_damage(a.bolt_dice() if is_bolt else a.damage_dice(), r.crit)
-	if t.has_status("weapon_resist"):
-		dmg = int(dmg / 2.0)
 	if mult != 1.0:
 		dmg = int(dmg * mult)
-	if r.crit:
-		g.post_message("CRITICAL! %s's %s crushes the %s for %d!" % [a.display_name, verb, t.display_name, dmg])
-	else:
-		g.post_message("%s's %s hits the %s for %d." % [a.display_name, verb, t.display_name, dmg])
 	if t.guarding:
 		dmg = int(dmg / 2.0)
 		t.guarding = false
 		g.post_message("%s's guard softens the blow!" % t.display_name)
-	t.take_damage(dmg)
+	var applied: int = t.take_damage(dmg, a.attack_damage_type())
+	if r.crit:
+		g.post_message("CRITICAL! %s's %s crushes the %s for %d!" % [a.display_name, verb, t.display_name, applied])
+	else:
+		g.post_message("%s's %s hits the %s for %d." % [a.display_name, verb, t.display_name, applied])
 
 
 static func ranged_attack(g: GameState, a: Entity, t: Entity) -> void:

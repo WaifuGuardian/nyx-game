@@ -59,14 +59,15 @@ func _escape() -> void:
 	queue_free()
 
 
-func take_damage(amount: int) -> void:
-	super.take_damage(amount)
+func take_damage(amount: int, damage_type := "physical") -> int:
+	var applied: int = super.take_damage(amount, damage_type)
 	if not alive or fleeing:
-		return
+		return applied
 	var morale: int = def.get("morale", 50)
 	if hp > 0 and hp < max_hp() * 3 / 10 and randi_range(0, 99) < 100 - morale:
 		fleeing = true
 		Game.post_message("The %s turns to flee!" % display_name)
+	return applied
 
 
 func die() -> void:

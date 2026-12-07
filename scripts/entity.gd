@@ -104,6 +104,9 @@ func armor_class() -> int:
 
 
 ## Damage source for melee/weapon attacks. Players override (weapon-aware).
+func attack_damage_type() -> String:
+	return "physical"
+	
 func damage_dice() -> Dictionary:
 	return {"dice": 1, "sides": 4, "flat": DiceSystem.ability_mod(attributes["STR"])}
 
@@ -180,11 +183,26 @@ func tick_resources(waiting: int = 0) -> void:
 
 # --- Combat / lifecycle ---------------------------------------------------
 
-func take_damage(amount: int) -> void:
-	hp -= amount
+func take_damage(amount: int, damage_type := "physical") -> int:
+	var applied := damage_taken(amount, damage_type)
+	hp -= applied
 	queue_redraw()
 	if hp <= 0:
 		die()
+	return applied
+
+
+## Resistances/vulnerabilities/immunities are statuses keyed by type:
+## "resist_fire", "vulnerable_fire", "immune_fire"...
+func damage_taken(amount: int, type: String) -> int:
+	var out := amount
+	if has_status("immune_" + type):
+		return 0
+	if has_status("resist_" + type):
+		out = int(out / 2.0)
+	if has_status("vulnerable_" + type):
+		out *= 2
+	return maxi(1, out)
 
 
 func die() -> void:

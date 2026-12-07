@@ -60,30 +60,25 @@ static func resolve(game: GameState, user: Entity, def: AbilityDef) -> void:
 
 
 static func _attack_with(game: GameState, user: Entity, target: Entity, def: AbilityDef) -> void:
-	var to_hit: int = user.proficiency() + DiceSystem.ability_mod(user.attributes.get(def.attack_stat, 10))
 	var adv: int = DiceSystem.DIS if user.has_status("disadvantage") else DiceSystem.NORMAL
-	var r := DiceSystem.attack_roll(to_hit, target.armor_class(), adv, user.crit_from())
+	var to_hit: int = user.proficiency() + DiceSystem.ability_mod(user.attributes.get(def.attack_stat, 10))
+	var r := DiceSystem.attack_roll(to_hit, target.armor_class() + target.status_total("ac_bonus"), adv, user.crit_from())
 	if not r.hit:
 		game.post_message("%s's %s misses the %s." % [user.display_name, def.display_name, target.display_name])
 		return
 	var dmg: int = _damage_for(user, def, r.crit)
+	if target.has_status("weapon_resist"):
+		dmg = int(dmg / 2.0)
 	var crit_line := "CRITICAL! " if r.crit else ""
 	game.post_message("%s%s %s hits %s for %d." % [crit_line, user.display_name, def.display_name, target.display_name, dmg])
 	if target.guarding:
 		dmg = int(dmg / 2.0)
 		target.guarding = false
 		game.post_message("%s's guard softens the blow!" % target.display_name)
-	if target.has_status("weapon_resist"):
-		dmg = int(dmg / 2.0)
-	if def.applies_status != "":
-		var mag := 0
-		if def.status_dice_count > 0:
-			mag = DiceSystem.roll(def.status_dice_count, def.status_die_size, 0)
-			if def.status_scaling_stat != "":
-				mag += DiceSystem.ability_mod(user.attributes.get(def.status_scaling_stat, 10))
-		var bearer: Entity = user if def.status_on_self else target
-		bearer.apply_status(def.applies_status, mag, def.status_turns)
 	target.take_damage(dmg)
+	if def.applies_status != "":
+		var bearer: Entity = user if def.status_on_self else target
+		bearer.apply_status(def.applies_status, 0, def.status_turns)
 
 
 static func _damage_for(user: Entity, def: AbilityDef, crit: bool) -> int:

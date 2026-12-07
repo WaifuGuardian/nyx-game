@@ -8,7 +8,7 @@ const NORMAL := 0
 const DIS := -1
 
 static var rng := RandomNumberGenerator.new()
-
+static var debug := false
 
 static func set_seed(seed_value: int) -> void:
 	rng.seed = seed_value
@@ -42,6 +42,11 @@ static func attack_roll(attack_bonus: int, target_ac: int, adv_state := NORMAL, 
 	var crit := die >= crit_from
 	var auto_fail := die == 1
 	var hit: bool = crit or (not auto_fail and total >= target_ac)
+	if debug:
+		print("d20: %d %s%d = %d vs AC %d %s" % [die,
+			["(dis) ", "", "(adv) "][adv_state + 1],
+			attack_bonus, total, target_ac,
+			"CRIT!" if crit else ("AUTOFAIL" if auto_fail else ("HIT" if hit else "MISS"))])
 	return {"die": die, "total": total, "crit": crit, "auto_fail": auto_fail, "hit": hit}
 
 
@@ -52,6 +57,11 @@ static func save_roll(save_bonus: int, dc: int, adv_state := NORMAL) -> Dictiona
 	var total := die + save_bonus
 	var auto_fail := die == 1
 	var success: bool = die == 20 or (not auto_fail and total >= dc)
+	if debug:
+		print("d20: %d %s%d = %d vs DC %d %s" % [die,
+			["(dis) ", "", "(adv) "][adv_state + 1],
+			save_bonus, total, dc,
+			"SUCCESS" if die == 20 else ("AUTOFAIL" if auto_fail else ("SUCCESS" if success else "FAIL"))])
 	return {"die": die, "total": total, "auto_fail": auto_fail, "success": success}
 
 

@@ -88,6 +88,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			Game.load_game()
 		elif event.keycode == KEY_N and event.ctrl_pressed:
 			Game.start_new_game()
+		elif event.keycode == KEY_F3:
+			DiceSystem.debug = not DiceSystem.debug
+			Game.post_message("Dice debug %s." % ("ON" if DiceSystem.debug else "OFF"))
 		else:
 			var idx: int = event.keycode - KEY_1
 			if idx >= 0 and idx < 9:
