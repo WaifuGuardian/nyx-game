@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3 uid="uid://eqes2otcatq4"]
+
+[ext_resource type="Script" uid="uid://dss6nqdi5sgye" path="res://scripts/ability_def.gd" id="1_qs83p"]
+
+[resource]
+script = ExtResource("1_qs83p")
+id = "defensive_flourish"
+display_name = "Defensive Flourish"
+classes = Array[String](["bard"])
+stamina_cost = 10
+attack_stat = "DEX"
+damage_source = "weapon"
+applies_status = "ac_bonus"
+status_turns = 1
+status_on_self = true
+metadata/_custom_type_script = "uid://dss6nqdi5sgye"

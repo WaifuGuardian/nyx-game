@@ -12,7 +12,9 @@ static func can_pay(game: GameState, user: Entity, def: AbilityDef) -> bool:
 		return false
 	return true
 
-
+static func save_dc(user: Entity, def: AbilityDef) -> int:
+	return 8 + user.proficiency() + DiceSystem.ability_mod(user.attributes.get(def.save_dc_stat, 10))
+	
 static func pay(user: Entity, def: AbilityDef) -> void:
 	user.mana -= def.mana_cost
 	user.stamina -= def.stamina_cost
@@ -32,7 +34,10 @@ static func resolve(game: GameState, user: Entity, def: AbilityDef) -> void:
 					Vector2i(1, 1), Vector2i(-1, 1), Vector2i(1, -1), Vector2i(-1, -1)]:
 				var t := game.entity_at(user.grid_pos + d)
 				if t != null and t.hostile:
-					_attack_with(game, user, t, def)
+					if def.save_dc_stat != "":
+						_save_attack(game, user, t, def)
+					else:
+						_attack_with(game, user, t, def)
 		"ranged":
 			for i in def.range_tiles:
 				var cell: Vector2i = user.grid_pos + user.facing * (i + 1)
@@ -41,7 +46,10 @@ static func resolve(game: GameState, user: Entity, def: AbilityDef) -> void:
 					return
 				var t := game.entity_at(cell)
 				if t != null and t.hostile:
-					_attack_with(game, user, t, def)
+					if def.save_dc_stat != "":
+						_save_attack(game, user, t, def)
+					else:
+						_attack_with(game, user, t, def)
 					return
 			game.post_message("The bolt flies into the dark.")
 		"heal":
@@ -80,6 +88,24 @@ static func _attack_with(game: GameState, user: Entity, target: Entity, def: Abi
 		var bearer: Entity = user if def.status_on_self else target
 		bearer.apply_status(def.applies_status, 0, def.status_turns)
 
+static func _save_attack(game: GameState, user: Entity, target: Entity, def: AbilityDef) -> void:
+	var dc := save_dc(user, def)
+	var save_bonus := DiceSystem.ability_mod(target.attributes.get(def.save_target_stat, 10))
+	var r := DiceSystem.save_roll(save_bonus, dc)
+	if r.success:
+		if def.save_half:
+			var dmg_half: int = int(_damage_for(user, def, false) / 2.0)
+			game.post_message("%s weathers %s's %s. (%d)" % [target.display_name, user.display_name, def.display_name, dmg_half])
+			target.take_damage(dmg_half)
+		else:
+			game.post_message("%s resists %s's %s." % [target.display_name, user.display_name, def.display_name])
+		return
+	var dmg: int = _damage_for(user, def, false)
+	game.post_message("%s's %s strikes the %s for %d!" % [user.display_name, def.display_name, target.display_name, dmg])
+	if def.applies_status != "":
+		var bearer: Entity = user if def.status_on_self else target
+		bearer.apply_status(def.applies_status, 0, def.status_turns)
+	target.take_damage(dmg)
 
 static func _damage_for(user: Entity, def: AbilityDef, crit: bool) -> int:
 	var dmg := 0

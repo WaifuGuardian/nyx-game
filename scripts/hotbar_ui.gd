@@ -5,6 +5,7 @@ var slots: Array = []   # of Button
 
 
 func _ready() -> void:
+	print("hotbar ui ready")
 	layer = 15
 	var bar := HBoxContainer.new()
 	bar.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
@@ -42,6 +43,7 @@ func _ready() -> void:
 	Game.hotbar_changed.connect(_refresh)
 	Game.inventory_changed.connect(_refresh)
 	_refresh()
+	print("bar at ", bar.position, " size ", bar.size)
 
 
 func _can_drop(data: Variant) -> bool:
@@ -72,6 +74,7 @@ func _refresh() -> void:
 		match slot["kind"]:
 			"skill":
 				var def: AbilityDef = AbilityDB.DEFS[slot["id"]]
+				print("slot %d: '%s' icon=%s" % [i, def.id, def.icon])
 				var label: String = def.display_name
 				var cd: int = p.skill_cooldowns.get(slot["id"], 0)
 				if cd > 0:
@@ -84,7 +87,11 @@ func _refresh() -> void:
 					costs.append("%d mana" % def.mana_cost)
 				btn.tooltip_text = "%s\nCosts %s, %d turn cooldown." % [
 					def.display_name, ", ".join(costs) if costs.size() > 0 else "nothing", int(def.cooldown)]
+				btn.icon = def.icon
+				btn.expand_icon = true
+				btn.add_theme_constant_override("icon_max_width", 36)
 			"item":
+				btn.icon = null
 				var shown := ""
 				for it in p.inventory:
 					if it.id == slot["id"]:
@@ -93,5 +100,6 @@ func _refresh() -> void:
 						break
 				btn.text = "%s\n%s" % [key_label, shown if shown != "" else "(none)"]
 			_:
+				btn.icon = null
 				btn.text = "%s\n--" % key_label
 				btn.tooltip_text = "Empty slot. Drag an item here from the pack."

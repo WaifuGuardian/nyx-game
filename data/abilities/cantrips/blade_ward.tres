@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3 uid="uid://ce53pxvkxpbxt"]
+
+[ext_resource type="Script" uid="uid://dss6nqdi5sgye" path="res://scripts/ability_def.gd" id="1_fnllu"]
+
+[resource]
+script = ExtResource("1_fnllu")
+id = "blade_ward"
+display_name = "Blade Ward"
+ability_type = "spell"
+classes = Array[String](["bard"])
+delivery = "self"
+applies_status = "resist_physical"
+status_turns = 1
+status_on_self = true
+metadata/_custom_type_script = "uid://dss6nqdi5sgye"

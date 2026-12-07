@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ClassDef" format=3 uid="uid://cy8ouj5lk1njn"]
+
+[ext_resource type="Script" uid="uid://dcecqf60lc4rv" path="res://scripts/class.def.gd" id="1_fy83y"]
+
+[resource]
+script = ExtResource("1_fy83y")
+id = "bard"
+display_name = "Bard"
+casting_stat = "CHA"
+description = "A weaver of words and blades — magic learned through performance and force of personality. Nyx is this class."
+metadata/_custom_type_script = "uid://dcecqf60lc4rv"

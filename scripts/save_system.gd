@@ -146,6 +146,8 @@ static func _player_to_dict(g: GameState) -> Dictionary:
 		"inventory": g.player.inventory.map(_item_to_dict),
 		"equipped": equipped_dict,
 		"hotbar": g.player.hotbar,
+		"char_class": g.player.char_class,
+		"known": g.player.known,
 	}
 
 
@@ -168,7 +170,13 @@ static func _player_from_dict(g: GameState, d: Dictionary) -> void:
 	for slot in d["equipped"]:
 		var itd: Dictionary = d["equipped"][slot]
 		g.player.equipped[slot] = ItemDB.make(ItemDB.resolve_id(itd["id"]), int(itd["quality"]), int(itd["count"]))
+	g.player.char_class = d.get("char_class", "bard")
+	var known: Array[String] = []
+	for k in d.get("known", []):
+		known.append(String(k))
+	g.player.known = known
 	g.player.hotbar.clear()
+
 	for slot in d.get("hotbar", []):
 		if slot["kind"] == "item":
 			slot["id"] = ItemDB.resolve_id(slot["id"])

@@ -199,7 +199,7 @@ static func has_clear_line(g: GameState, from: Vector2i, to: Vector2i) -> bool:
 
 
 static func _enemy_near_sight(g: GameState) -> bool:
-	var radius: int = g.player.attributes["PER"] / 5 + 2
+	var radius: int = DiceSystem.ability_mod(g.player.attributes["PER"]) + 2 + g.player.status_total("light")
 	for e in g.entities:
 		if is_instance_valid(e) and e != g.player and e.hostile:
 			var d: Vector2i = e.grid_pos - g.player.grid_pos

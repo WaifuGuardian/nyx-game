@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3 uid="uid://di5dgfy41pcod"]
+
+[ext_resource type="Texture2D" uid="uid://be5mve76y76bk" path="res://art/icons/Thunderclap.png" id="1_ix6x8"]
+[ext_resource type="Script" uid="uid://dss6nqdi5sgye" path="res://scripts/ability_def.gd" id="1_mx5kq"]
+
+[resource]
+script = ExtResource("1_mx5kq")
+id = "thunderclap"
+display_name = "Thunderclap"
+ability_type = "spell"
+classes = Array[String](["bard"])
+icon = ExtResource("1_ix6x8")
+delivery = "aoe_adjacent"
+dice_count = 1
+die_size = 6
+damage_type = "thunder"
+save_dc_stat = "CHA"
+save_target_stat = "CON"
+save_half = false
+metadata/_custom_type_script = "uid://dss6nqdi5sgye"

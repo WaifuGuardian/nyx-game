@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityDef" format=3 uid="uid://cvk8dfvs6f6np"]
+
+[ext_resource type="Script" uid="uid://dss6nqdi5sgye" path="res://scripts/ability_def.gd" id="1_60wu0"]
+
+[resource]
+script = ExtResource("1_60wu0")
+id = "light"
+display_name = "Light"
+ability_type = "spell"
+classes = Array[String](["bard"])
+delivery = "self"
+save_half = false
+applies_status = "light"
+status_turns = 50
+status_on_self = true
+metadata/_custom_type_script = "uid://dss6nqdi5sgye"

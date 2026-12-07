@@ -16,7 +16,8 @@ var facing := Vector2i(1, 0)
 var hotbar: Array = []  # 9 slots: {"kind": "skill"/"item"/"none", "id": String}
 var skill_cooldowns: Dictionary = {}  # skill id -> turns remaining
 var _last_held := Vector2i.ZERO
-
+var char_class := "bard"
+var known: Array[String] = []
 
 func _init() -> void:
 	display_name = "Nyx"
@@ -38,7 +39,8 @@ func _init() -> void:
 		"chest": ItemDB.make("nyx_top"),
 		"legs": ItemDB.make("nyx_legs"),
 	}
-	for id in ["power_strike", "cleave", "firebolt", "mend"]:
+	known = ["vicious_mockery", "thunderclap", "blade_ward", "light", "defensive_flourish"]
+	for id in known:
 		hotbar.append({"kind": "skill", "id": id})
 	while hotbar.size() < 10:
 		hotbar.append({"kind": "none", "id": ""})

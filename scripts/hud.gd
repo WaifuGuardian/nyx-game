@@ -49,6 +49,7 @@ func _ready() -> void:
 	add_child(hotbar)
 	var pause := PauseMenu.new()
 	add_child(pause)
+	hotbar_label.visible = false
 
 
 func _process(_delta: float) -> void:
